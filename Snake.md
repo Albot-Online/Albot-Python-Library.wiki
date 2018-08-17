@@ -1,33 +1,35 @@
 ## Game Rules
 For information about the game itself see the [official documentation](https://www.albot.online/snake/).
 
-## Content
-* Connecting
+## [Content](#Snake-Content)
+* [Connecting](Snake-Connecting)
 * Getting Updates
 * Game Board
 * Game Over
 * Making Moves
 * Getting Available Moves
 * Simulating Moves
-* Evaluating States
+* Evaluating Boards
 * Restarting
 
 
-## Connecting
+## [Connecting](#Snake-Connecting)
 To connect to Albot.Online simply create an instance of the **SnakeGame **class. When doing so you can specify to what port and IP. Usually the standard values of '127.0.0.1' and 4000 is good.
 ```python
 game = SnakeGame(Ip='127.0.0.1', Port=4000)
 ```
+<br>
 
-## Getting Updates
+## [Getting Updates](#Snake-Getting-Updates)
 Snake is a form of realtime game, for more information how this is handled by Albot.Online see [Realtime Games](https://www.albot.online/the-basics/).
 
 Whenever you wish to retreive the latest state of the game you use the SnakeGame.getNextBoard(). This is a blocking call, so it will block your current thread until a new update is available.
 ```python
 board = game.getNextBoard()
 ```
+<br>
 
-## Game Board
+## [Game Board](#Snake-Game-Board)
 When you use get retrieve a new state using the library, it comes in the form of a **SnakeBoard**. This class has some attributes and functionality that you can make use of.
 ### Grid
 A 10x10 matrix in the form of a nested list representing the board, where every cell is in one of the four states:<br> _(**'P'** = Player, **'E'** = Enemy, **'X'** = Blocked, **'0'** = Empty)_
@@ -72,3 +74,97 @@ E X X X 0 0 0 0 0 0
 0 0 0 0 0 0 0 0 0 0
 * * * * * * * * * * *
 ```
+<br>
+
+## [Game Over](#Snake-Game-Over)
+When the game ends ***Albot.Online*** will forcefully close the TCP-connection to your bot. But right before this happens it will send you a game over message. This usually gets caught when using the ***game.nextBoard()*** function. When this is done the ***game.gameOver*** variable will change.
+```python
+while(game.gameOver == False):
+    playGame()
+```
+<br>
+
+## [Making moves](#Snake-Making-Moves)
+When sending your moves to the client you have some choices. Mainly the difference is in how you wish to input what type of move you are making.
+### Game.makeMove
+Takes a string as input (**'left'**, **'right'**, **'up'** or **'down'**) 
+```python
+game.makeMove('left')
+```
+### Game.makeMoveInt
+Takes a int as input (**0 = 'right'**, **1 = 'up'**, **2 = 'left'** or **3 = 'down'**)
+```python
+game.makeMoveInt(3) #Moves down 
+```
+### Direct moves
+There also exists direct functions for every direction
+```python
+game.makeMoveLeft()
+game.makeMoveRight()
+game.makeMoveUp()
+game.makeMoveDown()
+```
+<br>
+
+## [Getting Available Moves](#Snake-Getting-Available-Moves)
+To get the available moves at a specific state you can use the **Game.getAvailableMoves(board)**. You input a **SnakeBoard**, and will get two lists containing the available moves for **player** and **enemy**.
+```python
+playerMoves, enemyMoves = game.getAvailableMoves(board)
+print(playerMoves, enemyMoves)
+```
+Example Output:
+```python
+['left', 'up', 'right']
+['down', 'right', 'up']
+```
+<br>
+
+## [Simulating Moves](#Snake-Simulating-Moves)
+To simulate a theoretical move you can make use of the **Game.simulateMove(board, playerDir, enemyDir)** that returns a new theoretical board.
+```python
+board.printBoard("Original board")
+simBoard = game.simulateMove(board, 'right', 'down')
+simBoard.printBoard("Simulated board")
+```
+Example output:
+```python
+* * * * *Original board* * * * * *
+X X X 0 0 0 0 0 0 0
+X 0 X X 0 0 0 0 0 0
+X X X X 0 0 0 0 0 0
+0 0 X X 0 0 0 0 0 0
+E X X X 0 0 0 0 0 0
+0 X 0 P 0 0 0 0 0 0
+0 X 0 0 0 X X X 0 0
+0 X 0 0 X X 0 X 0 0
+0 X X X X 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0
+* * * * * * * * * * *
+* * * * *Simulated board* * * * * *
+X X X 0 0 0 0 0 0 0
+X 0 X X 0 0 0 0 0 0
+X X X X 0 0 0 0 0 0
+0 0 X X 0 0 0 0 0 0
+X X X X 0 0 0 0 0 0
+E X 0 X P 0 0 0 0 0
+0 X 0 0 0 X X X 0 0
+0 X 0 0 X X 0 X 0 0
+0 X X X X 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0
+* * * * * * * * * * *
+```
+<br>
+
+## [Evaluating Boards](#Snake-Evaluating-Boards)
+To get the current state of a board you can use the function **Game.evaluateBoard(board)**, that returns a string explaining state of the inputted board: (**'ongoing'**, **'draw'**, **'playerWon'** or **'enemyWon'**)
+```python
+print(game.evaluateBoard(board))
+```
+Example output:
+```python
+playerWon
+```
+<br>
+
+## [Restarting](#Snake-Restarting)
+To have your bot automatically restart the game you can make use of the function **Game.RestartGame()**
