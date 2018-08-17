@@ -2,7 +2,7 @@
 For information about the game itself see the [official documentation](https://www.albot.online/snake/).
 
 ## [Content](#Snake-Content)
-* [Connecting](Snake-Connecting)
+* [Connecting](https://github.com/Albot-Online/Albot-Python-Library/wiki/Snake#Snake-Getting-Updates)
 * Getting Updates
 * Game Board
 * Game Over
