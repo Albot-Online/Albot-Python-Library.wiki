@@ -1,7 +1,6 @@
-## Game Rules
-For information about the game itself see the [official documentation](https://www.albot.online/snake/).
 
 ## Content
+* [Game Rules](#Snake-Game-Rules)
 * [Connecting](#Snake-Connecting)
 * [Getting Updates](#Snake-Getting-Updates)
 * [Game Board](#Snake-Game-Board)
@@ -11,7 +10,12 @@ For information about the game itself see the [official documentation](https://w
 * [Simulating Moves](#Snake-Simulating-Moves)
 * [Evaluating Boards](#Snake-Evaluating-Boards)
 * [Restarting](#Snake-Restarting)
+<br>
 
+## Game Rules <a name="Snake-Game-Rules"> </a>
+For information about the game, controlls and its rules see the [official documentation](https://www.albot.online/snake/).
+<br>
+<br>
 
 ## Connecting <a name="Snake-Connecting"> </a>
 To connect to Albot.Online simply create an instance of the **SnakeGame **class. When doing so you can specify to what port and IP. Usually the standard values of '127.0.0.1' and 4000 is good.
