@@ -15,14 +15,14 @@
 ## Game Rules <a name="Snake-Game-Rules"> </a>
 For information about the game, controlls and its rules see the [official documentation](https://www.albot.online/snake/).
 <br>
-<br>
+<br><br>
 
 ## Connecting <a name="Snake-Connecting"> </a>
-To connect to Albot.Online simply create an instance of the **SnakeGame **class. When doing so you can specify to what port and IP. Usually the standard values of '127.0.0.1' and 4000 is good.
+To connect to Albot.Online simply create an instance of the **SnakeGame** class. When doing so you can specify to what port and IP. Usually the standard values of '127.0.0.1' and 4000 is good.
 ```python
 game = SnakeGame(Ip='127.0.0.1', Port=4000)
 ```
-<br>
+<br><br>
 
 ## Getting Updates <a name="Snake-Getting-Updates"> </a>
 Snake is a form of realtime game, for more information how this is handled by Albot.Online see [Realtime Games](https://www.albot.online/the-basics/).
@@ -31,7 +31,7 @@ Whenever you wish to retreive the latest state of the game you use the **SnakeGa
 ```python
 board = game.getNextBoard()
 ```
-<br>
+<br><br>
 
 ## Game Board <a name="Snake-Game-Board"> </a>
 When you use get retrieve a new state using the library, it comes in the form of a **SnakeBoard**. This class has some attributes and functionality that you can make use of.
@@ -78,7 +78,7 @@ E X X X 0 0 0 0 0 0
 0 0 0 0 0 0 0 0 0 0
 * * * * * * * * * * *
 ```
-<br>
+<br><br>
 
 ## Game Over <a name="Snake-Game-Over"> </a>
 When the game ends ***Albot.Online*** will forcefully close the TCP-connection to your bot. But right before this happens it will send you a game over message. This usually gets caught when using the ***game.nextBoard()*** function. When this is done the ***game.gameOver*** variable will change.
@@ -86,7 +86,7 @@ When the game ends ***Albot.Online*** will forcefully close the TCP-connection t
 while(game.gameOver == False):
     playGame()
 ```
-<br>
+<br><br>
 
 ## Making moves <a name="Snake-Making-Moves"> </a>
 When sending your moves to the client you have some choices. Mainly the difference is in how you wish to input what type of move you are making.
@@ -108,7 +108,7 @@ game.makeMoveRight()
 game.makeMoveUp()
 game.makeMoveDown()
 ```
-<br>
+<br><br>
 
 ## Getting Possible Moves <a name="Snake-Getting-Possible-Moves"> </a>
 To get the available moves at a specific state you can use the **SnakeGame.getPossibleMoves(board)**. You input a **SnakeBoard**, and will get two lists containing the available moves for **player** and **enemy**.
@@ -121,7 +121,7 @@ Example Output:
 ['left', 'up', 'right']
 ['down', 'right', 'up']
 ```
-<br>
+<br><br>
 
 ## Simulating Moves <a name="Snake-Simulating-Moves"> </a>
 To simulate a theoretical move you can make use of the **SnakeGame.simulateMove(board, playerDir, enemyDir)** that returns a new theoretical board.
@@ -157,7 +157,7 @@ E X 0 X P 0 0 0 0 0
 0 0 0 0 0 0 0 0 0 0
 * * * * * * * * * * *
 ```
-<br>
+<br><br>
 
 ## Evaluating Boards <a name="Snake-Evaluating-Boards"> </a>
 To get the current state of a board you can use the function **SnakeGame.evaluateBoard(board)**, that returns a string explaining state of the inputted board: (**'ongoing'**, **'draw'**, **'playerWon'** or **'enemyWon'**)
@@ -168,7 +168,7 @@ Example output:
 ```python
 playerWon
 ```
-<br>
+<br><br>
 
 ## Restarting <a name="Snake-Restarting"> </a>
 To have your bot automatically restart the game you can make use of the function **SnakeGame.RestartGame()**
