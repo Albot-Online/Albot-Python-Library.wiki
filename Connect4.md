@@ -90,10 +90,10 @@ Example Output:
 To simulate a theoretical move you can make use of the **Connect4.simulateMove(board, move, player)** that returns a new theoretical board. 
 board = **Connect4Board** <br>
 move = int _(**0-6**)_ <br>
-player either **'1'** or **'-1'**
+player either **1** or **-1**
 ```python
 board.printBoard("Original board")
-simBoard = game.simulateMove(board, 3, '1')
+simBoard = game.simulateMove(board, 3, 1)
 simBoard.printBoard("Simulated board")
 ```
 Example output:
