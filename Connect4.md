@@ -27,9 +27,10 @@ game = Connect4Game(Ip='127.0.0.1', Port=4000)
 ## Getting Updates <a name="Conn4-Getting-Updates"> </a>
 Connect4 is a turn based game, for more information how this is handled by Albot.Online see [Turn Based Games](https://www.albot.online/the-basics/).
 
-Whenever you wish to retrieve the latest state of the game you use the **Connect4Game.getNextBoard()**. This is a blocking call, so it will block your current thread until a new update is available.
+Whenever you wish to retrieve the latest state of the game you use the game.waitForNextGameState(). This is a blocking call, so it will block your current thread until a new update is available. After this, the current board will be available via the public variable **game.currentBoard**.
 ```python
-board = game.getNextBoard()
+game.waitForNextGameState()
+board = game.currentBoard
 ```
 <br><br>
 
@@ -60,9 +61,9 @@ Example Output:
 <br><br>
 
 ## Game Over <a name="Conn4-Game-Over"> </a>
-When the game ends ***Albot.Online*** will forcefully close the TCP-connection to your bot. But right before this happens it will send you a game over message. This usually gets caught when using the ***game.getNextBoard()*** function. When this is done the ***game.gameOver*** variable will change.
+The board state is returned when calling game.waitForNextGameState(), this is effective when checking for game over in the game loop! When the game ends, the board state received is going to be "playerWon", "enemyWon" or "draw". Here is a convenient way of getting the new state and checking for game over:
 ```python
-while(game.gameOver == False):
+while(game.waitForNextGameState() == "ongoing"):
     playGame()
 ```
 <br><br>
